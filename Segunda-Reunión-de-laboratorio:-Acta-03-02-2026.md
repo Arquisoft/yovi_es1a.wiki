@@ -1,8 +1,8 @@
-#Reunión de Laboratorio:
-##Tema: Planificación y reparto de la documentación y conectar parte de Rust con parte de React.
-###Hora de Inicio: 10:41, 03/02/2026
-###Hora de Finalización: 11:00, 03/02/2026
-###Participantes:
+# Reunión de Laboratorio:
+## Tema: Planificación y reparto de la documentación y conectar parte de Rust con parte de React.
+### Hora de Inicio: 10:41, 03/02/2026
+### Hora de Finalización: 11:00, 03/02/2026
+### Participantes:
 * Hugo Carbajales Quintana (UO300051)
 * Fernando Remis Figueroa (UO302109)
 * Adrián Gutiérrez García (UO300627)
