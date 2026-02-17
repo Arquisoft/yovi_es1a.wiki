@@ -30,4 +30,5 @@ Definición de roles del equipo en frontend y backend (ayudar al resto del grupo
 
 ### Para hacer:
 Frontend: Encargados de las ventanas/vistas de registro y de login y ayudar con los test.
+
 Backend: Implementar lógica de ventana de registro y login y realizar los test adecuados para ello.
