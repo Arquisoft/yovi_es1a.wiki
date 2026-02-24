@@ -22,6 +22,6 @@ Decidir como queremos las ventanas principales de la aplicación para coordinarn
 
 ### Para hacer:
 - Realizar la ventana del tablero.
-- Realizar la lógica del juego.
+- Mejorar la obtencion de estadisticas obteniendo datos reales del juego
 - Conectar la lógica con la ventana para que funcione correctamente.
 - Realizar la ventana de estadísticas si hay tiempo.
