@@ -4,7 +4,7 @@ Contexto: Necesitamos persistencia para el microservicio de usuarios (users) en 
 
 Justificación:
 
-* Integración Nativa JSON: Al usar Node.js (Backend) y React (Frontend), todo el flujo de datos es JSON. MongoDB almacena BSON, eliminando la necesidad de mapeos complejos y acelerando el desarrollo.
+* Integración Nativa JSON: Al usar Node.js y React, todo el flujo de datos es JSON. MongoDB almacena BSON, eliminando la necesidad de mapeos complejos y acelerando el desarrollo.
 
 * Flexibilidad de Esquema: Al ser Schema-less, permite añadir nuevos campos al perfil del usuario rápidamente sin necesidad de migraciones rígidas de SQL.
 
