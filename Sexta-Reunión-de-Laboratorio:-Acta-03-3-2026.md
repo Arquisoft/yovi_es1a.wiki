@@ -23,7 +23,8 @@ Decidimos tener una cobertura mayor al 80% de los requisitos obligatorios y no a
 ### Para hacer:
 - Guardar partida para retomar despues 
 - Test de JWT 
-- Test de Ventana de registro/login 
 - Test de Usuarios 
 - Test E2E 
 - Desplegar aplicacion
+- Poner bonito la interfaz del tablero
+- Test de WebApp
