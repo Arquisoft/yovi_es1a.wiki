@@ -1,7 +1,7 @@
 # Reunión de Laboratorio
 ## Tema: Definición tareas para siguiente entregable.
-### Hora de Inicio: 10:05 24-2-2026
-### Hora de Finalización: 10:25 24-2-2026
+### Hora de Inicio: 10:04 24-2-2026
+### Hora de Finalización: 10:23 24-2-2026
 ### Participantes:
 - Hugo Carbajales Quintana (UO300051)
 - Fernando Remis Figueroa (UO302109)
@@ -10,7 +10,7 @@
 - Sergio Argüelles Huerta (UO299741)
 
 ### Discusiones:
-Decidimos tener una cobertura mayor al 80% de los requisitos obligatorios y no añadir mas funcionalidad si no centrarnos en perfeccionar la que ya existe y hacer pruebas.
+Decidir como queremos las ventanas principales de la aplicación para coordinarnos en la implementación.
 
 ### Frontend:
 - José Iván Díaz Potenciano
@@ -21,9 +21,7 @@ Decidimos tener una cobertura mayor al 80% de los requisitos obligatorios y no a
 - Adrián Gutiérrez García
 
 ### Para hacer:
-- Guardar partida para retomar despues 
-- Test de JWT 
-- Test de Ventana de registro/login 
-- Test de Usuarios 
-- Test E2E 
-- Desplegar aplicacion
+- Realizar la ventana del tablero.
+- Mejorar la obtencion de estadisticas obteniendo datos reales del juego
+- Conectar la lógica con la ventana para que funcione correctamente.
+- Realizar la ventana de estadísticas si hay tiempo.
