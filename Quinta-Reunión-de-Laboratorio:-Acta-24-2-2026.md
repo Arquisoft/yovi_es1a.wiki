@@ -10,7 +10,7 @@
 - Sergio Argüelles Huerta (UO299741)
 
 ### Discusiones:
-Decidir como queremos las ventanas principales de la aplicación para coordinarnos en la implementación.
+Decidimos tener una cobertura mayor al 80% de los requisitos obligatorios y no añadir mas funcionalidad si no centrarnos en perfeccionar la que ya existe y hacer pruebas.
 
 ### Frontend:
 - José Iván Díaz Potenciano
@@ -21,7 +21,9 @@ Decidir como queremos las ventanas principales de la aplicación para coordinarn
 - Adrián Gutiérrez García
 
 ### Para hacer:
-- Realizar la ventana del tablero.
-- Mejorar la obtencion de estadisticas obteniendo datos reales del juego
-- Conectar la lógica con la ventana para que funcione correctamente.
-- Realizar la ventana de estadísticas si hay tiempo.
+- Guardar partida para retomar despues 
+- Test de JWT 
+- Test de Ventana de registro/login 
+- Test de Usuarios 
+- Test E2E 
+- Desplegar aplicacion
