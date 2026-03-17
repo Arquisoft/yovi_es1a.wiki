@@ -1,7 +1,7 @@
 # Reunión de Laboratorio
 ## Tema: Definición tareas para siguiente entregable.
-### Hora de Inicio: 10:05 24-2-2026
-### Hora de Finalización: 10:25 24-2-2026
+### Hora de Inicio: 10:05 03-03-2026
+### Hora de Finalización: 10:25 03-03-2026
 ### Participantes:
 - Hugo Carbajales Quintana (UO300051)
 - Fernando Remis Figueroa (UO302109)
