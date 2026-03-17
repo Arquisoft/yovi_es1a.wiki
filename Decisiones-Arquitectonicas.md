@@ -21,26 +21,10 @@ Justificación:
 
 * Abstracción y Productividad: Nos provee de una API simplificada para operaciones CRUD (.save(), .findOne()) y gestión de conexiones, acelerando el desarrollo frente al uso de queries nativas "crudas".
 
-## DA-03. Uso de JSON Web Tokens (JWT) para la Autenticación
-* 1. Contexto y Problema
-Nuestra aplicación consta de un frontend desacoplado (React) y una API REST en el backend (Node.js/Express) que gestiona usuarios, partidas y estadísticas. Necesitábamos un mecanismo seguro, eficiente y escalable para identificar qué usuario está realizando las peticiones a la API protegida (por ejemplo, al guardar el resultado de una partida o consultar el historial).
+## DA-03. JSON Web Tokens (JWT) para Autenticación
+Contexto: Nuestra aplicación consta de un frontend desacoplado (React) y una API REST en el backend que requiere proteger ciertas rutas (ej: guardar estadísticas o consultar historiales). Necesitábamos un mecanismo de seguridad que mantuviera la filosofía "Stateless" (sin estado) de REST, evitando sobrecargar la memoria del servidor con sesiones tradicionales basadas en cookies. Por ello, hemos decidido implementar JWT, delegando la validación a un auth-middleware específico.
 
-El problema principal era elegir un sistema de autenticación que encajara bien con la filosofía "Stateless" (sin estado) de las APIs REST, evitando sobrecargar la memoria del servidor.
-
-* 2. Alternativas Consideradas
-1. **Sesiones Tradicionales con Cookies (Stateful):** El servidor guarda un ID de sesión en memoria o en base de datos y envía una cookie al cliente.
-   * *Pros:* Fácil de invalidar (logout instantáneo).
-   * *Contras:* Rompe el principio *stateless* de REST. Si el backend escala a múltiples servidores, obliga a usar bases de datos en memoria (como Redis) para compartir las sesiones, añadiendo complejidad.
-2. **JSON Web Tokens (JWT) (Stateless):** El servidor genera un token firmado criptográficamente que contiene la información básica del usuario y se envía en la cabecera `Authorization: Bearer <token>`.
-* 3. Decisión
-Hemos decidido implementar **JWT (JSON Web Tokens)** para la autenticación y autorización entre el cliente y la API.
-
-**Justificación:**
-* **Escalabilidad (Stateless):** El backend no necesita almacenar el estado de la sesión. El propio token contiene todo lo necesario para verificar la identidad del usuario en nuestro `auth-middleware`.
-* **Rendimiento:** Al validar la firma del token criptográficamente en el middleware, nos ahorramos tener que hacer una consulta a la base de datos (MongoDB) en cada petición protegida solo para saber quién es el usuario.
-* **Flexibilidad:** Es el estándar de facto para aplicaciones modernas (SPA) y nos permite en un futuro separar la API en microservicios sin preocuparnos de compartir la sesión.
-
-* 4. Consecuencias
-** Reducción de la carga en la base de datos.
-** Backend completamente *stateless*, facilitando despliegues y pruebas.
-** Autenticación fluida y fácil de testear (como demostramos en nuestros tests de integración).
+Justificación:
+* Escalabilidad (Stateless): El backend no almacena el estado de la sesión. El propio token contiene la información necesaria para que el middleware verifique la identidad del usuario sin depender de un almacenamiento centralizado.
+* Rendimiento Optimizado: Al validar la firma criptográfica del token en memoria directamente en el middleware, evitamos hacer consultas redundantes a MongoDB en cada petición protegida solo para identificar al usuario.
+* Flexibilidad y Estandarización: JWT es el estándar de facto para Single Page Applications (SPA). Además, facilita la evolución arquitectónica: si en el futuro separamos la API en múltiples microservicios, todos podrán validar el mismo token de forma independiente sin necesidad de compartir una base de datos de sesiones.
