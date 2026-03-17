@@ -23,4 +23,4 @@ Decidimos mirar que vamos a hacer en el siguientes entregable, creando los issue
 - Implementar deshacer movimientos
 - Implementar temporizador y saltar turno.
 - Poner un buen icono para la internacionalizacion
-- Refactorizar ventana de inicio https://github.com/Arquisoft/yovi_es1a/issues/90
+- Refactorizar ventana de inicio
