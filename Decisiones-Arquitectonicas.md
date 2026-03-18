@@ -28,3 +28,17 @@ Justificación:
 * Escalabilidad (Stateless): El backend no almacena el estado de la sesión. El propio token contiene la información necesaria para que el middleware verifique la identidad del usuario sin depender de un almacenamiento centralizado.
 * Rendimiento Optimizado: Al validar la firma criptográfica del token en memoria directamente en el middleware, evitamos hacer consultas redundantes a MongoDB en cada petición protegida solo para identificar al usuario.
 * Flexibilidad y Estandarización: JWT es el estándar de facto para Single Page Applications (SPA). Además, facilita la evolución arquitectónica: si en el futuro separamos la API en múltiples microservicios, todos podrán validar el mismo token de forma independiente sin necesidad de compartir una base de datos de sesiones.
+
+## DA-04. Comunicación Bidireccional con WebSockets (Socket.io)
+Contexto:
+El núcleo de la aplicación es un juego de tablero competitivo (YEN) que requiere una experiencia de usuario fluida y reactiva. Las interacciones tradicionales basadas en HTTP generarían una latencia inaceptable para un juego 1vs1, además de sobrecargar el servidor con peticiones innecesarias para comprobar si el oponente ha movido ficha. Necesitábamos un canal de comunicación constante y de baja latencia entre los clientes y un microservicio dedicado.
+
+Justificación:
+
+* Baja Latencia y Tiempo Real: A diferencia de las peticiones REST, los WebSockets mantienen una única conexión TCP abierta. Esto permite que el servidor "empuje" (push) el movimiento del jugador A al jugador B de forma instantánea (en milisegundos), algo crítico para la jugabilidad y el feedback visual.
+
+* Abstracción y Fiabilidad (Socket.io): Hemos optado por Socket.io sobre el estándar nativo de WebSockets porque gestiona automáticamente la reconexión, el fallback a HTTP Long-Polling (en redes restrictivas) y, lo más importante, ofrece el concepto de "Rooms" (Salas) de forma nativa. Esto simplifica drásticamente la lógica de emparejamiento de jugadores mediante códigos de sala.
+
+* Microservicio Desacoplado: La lógica de multijugador se ha implementado como un microservicio independiente (multiplayer). Esto permite escalar la infraestructura de sockets (que consume mucha memoria por mantener conexiones abiertas) de forma separada a la API de usuarios o al motor de lógica en Rust, siguiendo los principios de una arquitectura de microservicios limpia.
+
+* Eficiencia en el Tráfico de Red: Una vez establecido el handshake inicial, las cabeceras de los paquetes de datos son mínimas en comparación con HTTP. Esto reduce el consumo de ancho de banda y la carga de procesamiento tanto en el cliente (React) como en el servidor (Node.js).
