@@ -15,3 +15,7 @@ Participantes:
 
 ### Discusiones:
 Refactorización del código del proyecto, tanto el frontend como el backend, el código ha de quedar más limpio y bonito así como ordenado.
+
+Hacer más visual el proyecto, el nav se come mucha parte del tablero, hay que añadir media queries.
+
+Acabar la vista de clanes.
