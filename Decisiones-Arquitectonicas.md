@@ -42,3 +42,24 @@ Justificación:
 * Microservicio Desacoplado: La lógica de multijugador se ha implementado como un microservicio independiente (multiplayer). Esto permite escalar la infraestructura de sockets (que consume mucha memoria por mantener conexiones abiertas) de forma separada a la API de usuarios o al motor de lógica en Rust, siguiendo los principios de una arquitectura de microservicios limpia.
 
 * Eficiencia en el Tráfico de Red: Una vez establecido el handshake inicial, las cabeceras de los paquetes de datos son mínimas en comparación con HTTP. Esto reduce el consumo de ancho de banda y la carga de procesamiento tanto en el cliente (React) como en el servidor (Node.js).
+
+## DA-05. Proxy inverso y puerta de enlace (API Gateway) con Nginx
+
+Contexto: La arquitectura del proyecto consta de múltiples contenedores independientes (Frontend estático, API en Node.js, Motor en Rust y servidor de WebSockets). Exponer los puertos de cada servicio individualmente al exterior genera problemas de seguridad, conflictos de políticas de mismo origen (CORS) en el navegador y dificulta el despliegue en entornos Cloud.
+
+Justificación: 
+* Punto de entrada único: Nginx actúa como un proxy inverso que unifica todos los microservicios bajo un mismo dominio e IP. El frontend y los clientes solo interactúan con el puerto 443.
+
+* Enrutamiento basado en rutas (Path-based Routing): Permite derivar el tráfico al contenedor correspondiente según la URL (ej. /api/gamey/ hacia Rust, /socket.io/ hacia el servicio multijugador), abstrayendo la topología interna de la red de Docker.
+
+* Seguridad y aislamiento: Los microservicios operan exclusivamente dentro de una red privada virtual de Docker (monitor-net). Ningún puerto de backend está expuesto a Internet directamente, reduciendo drásticamente la superficie de ataque.
+
+## DA-06. Terminación SSL/TLS y paridad de entornos (HTTPS Local)
+
+Contexto: Las características modernas de los navegadores web, así como la conexión segura de WebSockets (wss://), requieren que la aplicación se sirva a través de HTTPS. Desarrollar en local usando HTTP plano genera errores de "Mixed Content" y discrepancias de comportamiento entre el entorno de desarrollo y el de producción (Azure).
+
+Justificación:
+
+* Paridad Dev/Prod: Al generar certificados autofirmados como Autoridad Certificadora (CA) local mediante mkcert, replicamos el entorno de producción de Azure en las máquinas de los desarrolladores. Esto garantiza que si la seguridad de la red y las rutas funcionan en local, funcionarán en la nube.
+
+* Delegación de carga: Nginx se encarga exclusivamente de cifrar y descifrar el tráfico SSL (Terminación SSL). Esto libera a los microservicios (Node, Rust) de la carga computacional de gestionar certificados, permitiéndoles comunicarse en texto plano de forma eficiente dentro de la red privada segura de Docker.
