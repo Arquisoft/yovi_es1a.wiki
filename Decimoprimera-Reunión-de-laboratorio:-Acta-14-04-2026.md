@@ -3,7 +3,7 @@
 ## Tema: Primera toma de contacto con el equipo, planificación y repartición de tareas
 
 ### Hora de Inicio: 9:35, 14/04/2026
-### Hora de Finalización: 11:00, 27/01/2026
+### Hora de Finalización: 10:00, 14/04/2026
 
 ### Participantes:
 * Hugo Carbajales Quintana (UO300051)
