@@ -63,3 +63,22 @@ Justificación:
 * Paridad Dev/Prod: Al generar certificados autofirmados como Autoridad Certificadora (CA) local mediante mkcert, replicamos el entorno de producción de Azure en las máquinas de los desarrolladores. Esto garantiza que si la seguridad de la red y las rutas funcionan en local, funcionarán en la nube.
 
 * Delegación de carga: Nginx se encarga exclusivamente de cifrar y descifrar el tráfico SSL (Terminación SSL). Esto libera a los microservicios (Node, Rust) de la carga computacional de gestionar certificados, permitiéndoles comunicarse en texto plano de forma eficiente dentro de la red privada segura de Docker.
+
+## DA-07. Elección de frameworks para microservicios
+Contexto: Necesitábamos una arquitectura que permitiera separar la lógica de negocio pesada de la gestión de usuarios y la comunicación en tiempo real.
+
+Justificación:
+* Optimización por tipo de carga: Usar Node.js con Express para el servicio de usuarios aprovecha su agilidad en operaciones de I/O y manejo de APIs REST. Por otro lado, usar Rust con Axum para el motor de juego (gamey) garantiza la seguridad de memoria y un altísimo rendimiento en los cálculos pesados de la IA.
+* Escalabilidad e interoperabilidad: Esta división permite un escalado independiente de cada servicio según sus necesidades específicas (ej. si hay muchos usuarios registrados pero pocas partidas activas). Como contrapartida asumida, esto nos obliga a definir contratos de datos claros y estrictos (como la YEN Notation) para asegurar una interoperabilidad perfecta entre lenguajes tan distintos.
+
+## DA-08. Diseño de la API de competición (Stateless API)
+Contexto: El torneo de bots requiere una interfaz de baja latencia. Además, el profesor enfatizó la importancia de evitar llamadas a la API que modifiquen múltiples estados de forma inconsistente en el backend.
+Justificación:
+* Endpoint dedicado y stateless: Al implementar un endpoint sin estado mediante el método GET /play expuesto directamente en el puerto 3002, la API simplemente recibe el estado del tablero en formato YEN y devuelve una respuesta inmediata. Al saltar el proxy de Nginx y evitar cualquier acceso a MongoDB, se maximiza el rendimiento y se minimiza el tiempo de respuesta para el script evaluador del torneo.
+* Simplicidad y seguridad de estado: Esta decisión sigue estrictamente el principio de responsabilidad única, ya que el endpoint actúa solo como una calculadora y no gestiona la sesión de juego. Al no persistir datos, se elimina por completo el riesgo de "corromper" la base de datos con las simulaciones del torneo, cumpliendo con la directiva de no tener llamadas que modifiquen la información innecesariamente.
+
+## DA-09. Automatización del despliegue (CD)
+Contexto: Se requiere asegurar que el entorno de producción en la máquina virtual de Azure esté siempre sincronizado con la rama principal de forma fiable, rápida y sin depender de intervenciones manuales que puedan generar inconsistencias.
+Justificación:
+* Pipeline automatizado y control de calidad: Utilizar GitHub Actions para gestionar el ciclo de vida completo de la aplicación (Test -> Build -> Publish -> Deploy) garantiza que absolutamente ningún cambio llegue a producción sin haber superado antes toda la batería de pruebas (tests unitarios en Node/Rust y tests E2E).
+* Eliminación del error humano y fiabilidad: Al configurar el paso final del despliegue para que se conecte de forma segura mediante SSH a la VM de Azure y ejecute docker compose pull y up automáticamente tras la creación de cada Release, logramos un Despliegue Continuo (CD) real. Esto elimina por completo el riesgo de fallos por ejecución manual de comandos en el servidor y asegura que nuestra infraestructura en la nube siempre ejecute la versión más estable de forma consistente.
