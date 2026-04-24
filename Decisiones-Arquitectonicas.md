@@ -82,3 +82,16 @@ Contexto: Se requiere asegurar que el entorno de producción en la máquina virt
 Justificación:
 * Pipeline automatizado y control de calidad: Utilizar GitHub Actions para gestionar el ciclo de vida completo de la aplicación (Test -> Build -> Publish -> Deploy) garantiza que absolutamente ningún cambio llegue a producción sin haber superado antes toda la batería de pruebas (tests unitarios en Node/Rust y tests E2E).
 * Eliminación del error humano y fiabilidad: Al configurar el paso final del despliegue para que se conecte de forma segura mediante SSH a la VM de Azure y ejecute docker compose pull y up automáticamente tras la creación de cada Release, logramos un Despliegue Continuo (CD) real. Esto elimina por completo el riesgo de fallos por ejecución manual de comandos en el servidor y asegura que nuestra infraestructura en la nube siempre ejecute la versión más estable de forma consistente.
+
+## DA-10. Arquitectura del frontend y gestión del estado (React + Custom Hooks)
+Contexto: El cliente web (Frontend) necesita gestionar múltiples vistas dinámicas (Lobby, Tablero, Estadísticas) y manejar el estado complejo de la partida en tiempo real sin recargar la página.
+Justificación:
+* Single Page Application (SPA) con React: Permite renderizar la interfaz de forma declarativa y optimizar las actualizaciones del DOM Virtual, algo crítico para un tablero de juego que cambia constantemente.
+* Gestión de estado descentralizada: Se descartó el uso de gestores de estado globales pesados (como Redux) para evitar sobreingeniería. En su lugar, el estado complejo de las partidas y los sockets se encapsuló en Custom Hooks (useTablero, useMultiplayer, useClanChat). Esto promueve el principio de Responsabilidad Única y mantiene los componentes visuales completamente independientes de la lógica de red.
+* Context API para internacionalización (i18n): Se implementó un LanguageContext nativo para propagar el idioma por toda la aplicación la necesidad de instalar librerías de terceros, reduciendo así el peso final del bundle.
+
+## DA-11. Autorización Inter-Microservicios (M2M)
+Contexto: El microservicio de multijugador (Sockets) necesita registrar las victorias por abandono y guardar los mensajes del chat del clan en la base de datos gestionada por el microservicio de Usuarios. Como esta petición la hace un servidor a otro servidor, no existe un token JWT de cliente válido en ese contexto.
+Justificación:
+* Bypass Controlado (Cabeceras Internas): Se implementó un patrón de comunicación Machine-to-Machine (M2M) utilizando una cabecera personalizada (x-server-key).
+* Aislamiento de red: El middleware del servicio de usuarios detecta esta clave y permite la operación de escritura sin validar un JWT. Esta decisión es segura porque ambos microservicios conviven dentro de la misma red privada de Docker (monitor-net), donde el tráfico no está expuesto a Internet, garantizando transacciones rápidas y fiables entre backend y backend.
